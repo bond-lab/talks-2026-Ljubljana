@@ -1,0 +1,1473 @@
+\PassOptionsToPackage{xetex,dvipsnames}{xcolor}
+\PassOptionsToPackage{xetex}{graphicx}
+\documentclass[xetex]{beamer}
+\input{shared}
+\title[Wordnets and Metaphor]{Measuring monolingual and multilingual differences between metonymy and metaphor}
+%\\[2ex] \bl{Picking Brains, Crossing Ideas}}
+\author[Bond and many more]{Francis \textbf{Bond} 
+  \\ Rowan Hall \textbf{Maudslay} and many, many more}
+\institute[Palacký]{Asian Studies  \& Sinofon Center
+  \& General Linguistics
+\\[1ex]  Palacký University, Olomouc, Czechia
+\\[1.5ex] \url{<bond@ieee.org>}}
+
+\date[HK-Edu 2026-12-14]{The Education University of Hong Kong
+  \\ 14 December 2026}
+\newcommand{\ili}[1]{\href{http://www.globalwordnet.org/ili/#1}{\url{#1}}}
+
+
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{colortbl}
+
+\definecolor{metaBlue}{RGB}{72,120,207}
+\definecolor{metoRed}{RGB}{180,84,80}
+
+%
+%%% make it smaller
+ % gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dPDFSETTINGS=/printer -dNOPAUSE -dQUIET -dBATCH -sOutputFile=omw-teanga-small.pdf omw-teanga.pdf 
+\usepackage{chainnet}
+\usepackage{booktabs}
+\newcommand{\clex}[1]{\textbf{\texttt{#1}}}
+\newcommand{\ldiff}[1]{\textbf{\texttt{#1}}}
+\newcommand{\dom}[1]{\textbf{\texttt{#1}}}
+
+\newcommand{\LEX}[6][]{\textbf{\textit{#2}} \textit{#1} (#3: #4) #5 --- \textit{#6}}
+
+\usepackage{tcolorbox}
+% Define your custom style
+\tcbset{
+    lightbox/.style={
+        boxsep=2pt,
+        colback=blue!5!white,
+        colframe=gray!20,
+        boxrule=0.2pt,
+        width=0.3\textwidth
+    }
+}\tcbset{
+    fullbox/.style={
+        boxsep=2pt,
+        colback=blue!5!white,
+        colframe=gray!20,
+        boxrule=0.2pt,
+        width=\textwidth
+    }
+}
+\newcommand{\onew}[1]{\hspace*{-0.5em}\colorbox{black!20}{#1}}
+
+\newcommand{\wns}[2]{\textit{\textbf{#1}}\,\ensuremath{_#2}}
+
+%\usepackage[hidelinks]{hyperref}
+\hypersetup{ 
+     colorlinks, 
+     linkcolor={blue!50!black},
+     citecolor={red!50!black},
+     urlcolor={blue!80!black}
+}
+
+
+\usepackage{array}
+\newcolumntype{H}{>{\setbox0=\hbox\bgroup}c<{\egroup}@{}}
+
+
+\newcommand{\zhong}{\ensuremath{[\Big|]}}
+% NUS Meeting Room 1 (MR 1) 	COM1-03-19
+\newcommand{\bl}[1]{\textcolor{blue}{#1}}
+%\newcommand{\sh}[1]{\textcolor{blue}{#1}}
+%\newcommand{\txx}[1]{\textbf{\textcolor{blue}{#1}}}
+\usepackage{url}
+
+%\newcommand{\wn}{\url}
+
+
+
+\newcommand{\sh}[1]{https://fcbond.github.io/sh-canon/#1.html}
+\newcommand{\SCAN}{\href{\sh{scan}}{\textit{A Scandal in Bohemia}}\xspace}
+\newcommand{\REDH}{\href{\sh{redh}}{\textit{The Redheaded League}}\xspace}
+\newcommand{\HOUN}{\href{\sh{houn}}{\textit{The Hound of the
+      Baskervilles}}\xspace}
+\newcommand{\SPEC}{\href{\sh{spec}}{\textit{The Adventure of the Speckled Band}}\xspace}
+\newcommand{\DANC}{\href{\sh{danc}}{\textit{The Adventure of the Dancing Men}}\xspace}
+\newcommand{\FINA}{\href{\sh{fina}}{\textit{The Adventure of the Final Problem}}\xspace}
+\newcommand{\NAVA}{\href{\sh{nava}}{\textit{The Adventure of the Naval Treaty}}\xspace}
+
+\newcommand{\swn}{SentiWordNet\xspace}
+\newcommand{\plwn}{plWordNet\xspace}
+\newcommand{\plemo}{plWordNet~emo\xspace}
+\newcommand{\pwn}{Princeton WordNet\xspace} 
+\newcommand{\mlsc}{ML-SentiCon\xspace}
+\newcommand{\wnop}{\textsc{Micro-WNOp}\xspace}
+\newcommand{\ntumc}{NTU-MC\xspace}
+
+
+\newfontfamily\yuefont{Noto Sans CJK HK}
+\newcommand{\yue}[1]{{\yuefont #1}}        % Cantonese
+
+\begin{document}
+\maketitle
+
+\begin{frame}{Metonymy Travels Further than Metaphor}
+  \begin{itemize}
+  \item ChainNet links the senses of English nouns
+    \begin{itemize}
+    \item 7,500 by metaphor and 6,116 by metonymy
+    \end{itemize}
+  \item We look at their translations in 44 languages
+    \begin{itemize}
+    \item Do two linked senses get the same word?
+    \end{itemize}
+  \item Overlap, against the average for all sense pairs
+    \begin{itemize}
+    \item Metonymy \txx{1.55}, metaphor \txx{1.28}, unlinked 0.69
+    \item Metonymy is higher in 41 of the 44 languages
+    \end{itemize}
+  \item In every language, linked senses share more translations than unlinked ones
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Outline}
+   \tableofcontents
+ \end{frame}
+
+
+\section{Metaphor}
+\begin{frame}{Metaphor and Metonymy}
+
+  \begin{itemize}
+  \item Metaphor and Metonymy are two tropes (figures of speech)
+  \item \txx{Metaphor}: one concept understood in terms of another
+     \begin{itemize}
+    \item \eng{This horse has a \ul{chestnut} on its leg} ``a small horny bump''
+    \item Maps from a source (the nut) to a target (the bump)
+    \end{itemize}
+    \item We need them to understand novel uses of words
+  \item \txx{Metonymy}: one term used for a closely related one
+    \begin{itemize}
+    \item \eng{I ate a \ul{chestnut}}
+    \item \eng{I pruned the \ul{chestnut} [tree]}
+    \item \eng{This table is made from \ul{chestnut} [wood]}
+    \item Related by association or part-whole (nut, tree, wood)
+    \end{itemize}
+  \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{The State of the Art}
+
+  \begin{itemize}
+  \item Conceptual Metaphor research is widespread (cognitive, computational, therapeutic, political)
+  \item No broad coverage multilingual inventory of metaphors
+    \begin{itemize}
+    \item MetaNet: long-running, mainly English (some Spanish and Chinese)
+    \item \href{https://metaphorshare.com/}{MetaphorShare} (2025): pools resources,
+      most with under a few thousand examples
+    \end{itemize}
+  \item No broad coverage multilingual corpora of instances
+    \begin{itemize}
+    \item MIPVU is the largest (mainly English, some work in other languages)
+    \end{itemize}
+  \item No broad coverage multilingual metaphor interpretation tools
+    \begin{itemize}
+    \item Some tools for identification
+    \item Some tools for paraphrasing, but biased toward English (LLMs)
+    \end{itemize}
+  \end{itemize}
+  
+\end{frame}
+
+
+\begin{frame}{State of the Art: Scattered Fragments}
+  \centering
+  \includegraphics[width=0.95\textwidth]{img/bond_metaphor_diagram_1.png}
+%  \caption{The state-of-the-art: scattered fragments of the metaphor landscape}\label{fig:fragment}
+\end{frame}
+
+\begin{frame}{We are trying a different approach}
+  \begin{itemize}
+  \item Exploit existing multilingual resources (wordnets and sense-annotated corpora)
+  \item ChainNet links word senses by metaphor: most nouns in the English wordnet
+  \item Use ChainNet to study metaphor over a (more) complete vocabulary
+    \begin{itemize}
+    \item Link lexical to conceptual metaphors
+    \item Find unknown conceptual metaphors (unlinked lexical metaphors)!
+    \item Count attested uses in sense-tagged corpora
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+
+
+
+\section{ChainNet}
+\label{sec:chainnet}
+
+
+
+\begin{frame}{ChainNet}
+
+  \begin{itemize}
+  \item ChainNet marks these tropes for the whole noun lexicon \citep{maudslay-etal-2024-chainnet-structured,Bond:Maudslay:2025}
+    \begin{itemize}
+    \item All nouns (word + synset combinations) in the
+      Princeton Wordnet 3.0 \citep{_Fellbaum:1998} with three or more senses$^*$
+      were annotated
+    \item Every sense linked to another sense, or treated as a homonym (unrelated)
+      \begin{itemize}
+      \item 7,500 metaphor pairs
+      \item 6,116 metonymy pairs
+      \end{itemize}
+  \item Most annotated by 1 annotator, some by 2 annotators
+    \begin{itemize}
+    \item Inter-annotator agreement 70\% (88\% for same prototype)
+    \item Intra-annotator agreement 81\% (92\% for same prototype)
+    \end{itemize}
+  \item Grew out of work on homonyms: which senses of a word are related?
+  \end{itemize}
+
+\end{itemize}
+
+\begin{small}
+ $^*$ almost, and some with two senses.   All should eventually be annotated \\
+\end{small}
+\end{frame}
+\begin{frame}{chestnut}
+    \begin{center}
+\begin{tikzpicture}[derivation]
+
+\litbox[4cm]{1}{at (0,0)}{\sense{chestnut}{3} edible nut of any of various chestnut trees}
+
+\assbox[4cm]{3}{[below right = -5mm and 2cm of 1]}{%
+\sense{chestnut}{2} any of several attractive deciduous trees yellow-brown in autumn; yield a hard wood and edible nuts in a prickly bur}
+
+\assbox[2cm]{4}{[below right = 0.85cm and -1cm of 1]}%
+{\sense{chestnut}{4} the brown color of chestnuts}
+
+\assbox[3cm]{6}{[below  = 8mm of 4]}{\sense{chestnut}{6} a dark golden-brown or reddish-brown horse }
+
+\metbox[3cm]{5}{[below left = 0.8cm and -3cm of 1]}%
+{\sense{chestnut}{5} a small horny callus on the inner surface of a horse's leg}
+
+\assbox[4cm]{2}{[below = 13mm  of 3]}{\sense{chestnut}{1}  [\synonym{chestnut tree}] wood of any of various chestnut trees of the genus Castanea }
+
+   \path[related] (1) edge node[anchor=south, font={\footnotesize}] {\relatededgelabel} (3);
+
+%  \node[shape=coordinate] (origin) [above = .8cm of 4, node contents={}];
+
+  \path[related] (3) edge node[anchor=west, font={\footnotesize}] {\relatededgelabel} (2);
+
+    % \node[shape=coordinate] (origin2) [above left = .8cm and -.5cm of 2, node contents={}];
+    % \node[shape=coordinate] (origin3) [below = .8cm of origin2, node contents={}];
+
+ % \path[analogy] (origin2) edge node[anchor=west, font={\footnotesize}] {\metaphoricaledgelabel} (origin3);
+
+ \path[analogy] (1) edge node[anchor=south, xshift = -8mm, yshift=-3mm, font={\footnotesize}] {\metaphoricaledgelabel} (5);
+ %\node[shape=coordinate] (origin) [above = .4cm of 5, node contents={}];
+ 
+ \path[related] (1) edge node[anchor=south,  xshift = 9mm, yshift=-3mm, font={\footnotesize}] {\relatededgelabel} (4);
+
+ \path[related] (4) edge node[anchor=south,  xshift = 9mm, yshift=-3mm, font={\footnotesize}] {\relatededgelabel} (6);
+
+%  \node[shape=coordinate] (origin) [above = .4cm of 5, node contents={}];
+
+\end{tikzpicture}
+\end{center}
+
+\end{frame}
+
+
+
+\begin{frame}{Metaphor through the Lexicon}
+  \centering
+  \includegraphics[width=0.9\textwidth]{img/bond_metaphor_diagram_2.png}
+%  \caption{Metaphor viewed through the lexicon: a broader view}\label{fig:lexicon}
+\end{frame}
+
+
+\begin{frame}{From Sense Pairs to Conceptual Metaphors}
+\small
+\begin{itemize}
+\item For every word, examine all pairs of senses: metaphor, metonymy or unrelated?
+  \begin{tcolorbox}
+    \wns{darkness}{1} absence of light or illumination \\
+    \wns{darkness}{2} an unilluminated area “he moved off into the darkness” \\
+    \wns{darkness}{3} absence of moral or spiritual values “the powers of darkness” \\
+    \wns{darkness}{4} an unenlightened state “his lectures dispelled the darkness”
+  \end{tcolorbox}
+\item Wordnet gives the supersense of each sense, and we add a label
+  \begin{tcolorbox}\footnotesize
+    \wns{darkness}{1} $\rightarrow$ \wns{darkness}{2} metonymy \\
+    \wns{darkness}{1} $\rightarrow$ \wns{darkness}{3} metaphor (\topic{state} $\rightarrow$ \topic{state}) GOODNESS IS LIGHT \\
+    \wns{darkness}{1} $\rightarrow$ \wns{darkness}{4} metaphor (\topic{state} $\rightarrow$ \topic{cognition}) UNDERSTANDING IS LIGHT
+  \end{tcolorbox}
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{We want to group metaphors}
+
+  \begin{itemize}
+  \item UNDERSTANDING IS LIGHT
+    \begin{itemize}
+    \item \eng{That talk left us in the \ul{dark}}
+    \item \eng{I have seen the \ul{light}}
+    \item \eng{That was \ul{illuminating}}
+    \end{itemize}
+  \item GOODNESS IS LIGHT
+    \begin{itemize}
+    \item \eng{Come away from the \ul{dark} side}
+    \item \eng{Those are \ul{dark} deeds}
+    \item \eng{They were the \ul{light} of my life}
+    \end{itemize}
+  \end{itemize}
+  
+\end{frame}
+
+
+
+\begin{frame}{Link to Sense-tagged corpora}
+ Sense-tagged corpora give the frequency of each use
+
+ \begin{tcolorbox}[title=Examples from \textit{The Adventure of the Speckled Band} (English)]
+   \begin{itemize}
+   \item \textit{Oh, sir, do you not think that you could help me, too, and at least throw a little light through the dense  \wns{darkness}{4} which surrounds me?}
+   \item \textit{``Do you know, Watson,'' said Holmes as we sat together in the gathering \wns{darkness}{1}, ``I have really some scruples as to taking you to-night.}
+   \item \textit{Then he turned down the lamp , and we were left in \wns{darkness}{1}.} 
+   \end{itemize}
+ \end{tcolorbox}
+
+Hand-tagged: Bulgarian, English, Chinese, Indonesian, Italian, Japanese, Polish. Automatic: Dutch, German
+ 
+\end{frame}
+
+\begin{frame}{Lexicon plus Corpora}
+  \centering
+  \includegraphics[width=0.9\textwidth]{img/bond_metaphor_plain.png}
+%  \caption{Metaphor viewed through the lexicon linked to corpora: a richer view}\label{fig:corpus}
+\end{frame}
+
+\section{Quantifying Tropes}
+\begin{frame}{Differences Between Metaphors and Metonyms}
+  We can use the wordnet graph to compare the two
+
+  \begin{itemize}
+  \item Path distance between the source and the target
+  \item Depth in the hierarchy (distance from the root)
+  \item Domains of the source and the target \citep{10.1007/978-3-642-28604-9_2}
+  \item Frequency of the source and the target in sense-tagged corpora
+  \end{itemize}
+  \begin{center}
+    Most of these were presented at RAAM 2026 (Pavia)
+  \end{center}
+\end{frame}
+
+%%%% --- Path Distance ---
+
+\begin{frame}{Path Distance: Metaphor bridges distant concepts}
+\textbf{Path distance} = $\dfrac{1}{1 + \text{steps in WordNet graph}}$
+
+\medskip
+\textbf{Metaphor}: \eng{\ul{sloth}} (animal $\to$ laziness)
+
+\medskip
+\begin{center}
+\begin{tikzpicture}[
+  every node/.style={font=\scriptsize, draw=gray!50, rounded corners=2pt,
+                     fill=white, inner sep=2.5pt, align=center},
+  edge from parent/.style={draw=gray!50, thin},
+  level distance=8.5mm, sibling distance=30mm]
+\node[fill=gray!15] {\textit{entity}}
+  child { node {\textit{abstraction}}
+    child { node {\textit{attribute} $\cdots$}
+      child { node[fill=metaBlue!25, draw=metaBlue] {\textit{sloth}\\{\tiny laziness}} }
+    }
+  }
+  child { node {\textit{organism}}
+    child { node {\textit{animal} $\cdots$}
+      child { node[fill=metoRed!25, draw=metoRed] {\textit{sloth}\\{\tiny mammal}} }
+    }
+  };
+\end{tikzpicture}
+\end{center}
+
+\medskip
+{\scriptsize $\approx$20 steps through \textit{entity} $\Rightarrow$ path dist.\ $= 0.05$}
+\end{frame}
+
+\begin{frame}{Path Distance: Metonymy stays close}
+\textbf{Metonym}: \eng{\ul{radish}} (root $\to$ plant)
+
+\medskip
+\begin{center}
+\begin{tikzpicture}[
+  every node/.style={font=\scriptsize, draw=gray!50, rounded corners=2pt,
+                     fill=white, inner sep=2.5pt, align=center},
+  edge from parent/.style={draw=gray!50, thin},
+  level distance=8.5mm, sibling distance=26mm]
+\node {\textit{plant}}
+  child { node[fill=metoRed!25, draw=metoRed] {\textit{radish}\\{\tiny the plant}} }
+  child { node {\textit{herb}}
+    child { node[fill=metaBlue!25, draw=metaBlue] {\textit{radish}\\{\tiny the root}} }
+  };
+\end{tikzpicture}
+\end{center}
+
+\smallskip
+{\scriptsize 2 steps $\Rightarrow$ path dist.\ $= 0.33$}
+
+\bigskip
+\begin{tabular}{lc}
+\toprule
+Pair & Path dist.\\
+\midrule
+same synset & 1.00 \\
+direct parent/child & 0.50 \\
+\textit{radish} root $\leftrightarrow$ plant & 0.33 \\
+\textit{sloth} mammal $\leftrightarrow$ laziness & 0.05 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\textbf{Prediction}: metaphors bridge more distant concepts
+\end{frame}
+
+\begin{frame}{Path Distance: higher is closer}
+  \begin{columns}
+    \begin{column}{0.45\textwidth}
+      \includegraphics[height=0.8\textheight]{img/path_distance_comparison_errorbar.png}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+      \item Metaphor: 0.117 (9.6 steps)
+      \item Metonymy: 0.104 (10.6 steps)
+      \item Metaphor pairs are slightly \txx{closer}
+      \item The prediction fails
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%%%% --- Depth ---
+
+\begin{frame}{Depth: Abstract to Concrete}
+\begin{center}
+\begin{tikzpicture}[baseline=(current bounding box.north),
+  every node/.style={font=\footnotesize, draw=gray!50, rounded corners=2pt,
+                     fill=white, inner sep=2pt, align=center, minimum width=2.1cm},
+  grow=down, level distance=9.5mm]
+\node[fill=gray!20] {\textit{entity} \quad \textbf{0}}
+  child { node[fill=gray!15] {\textit{abstraction} \quad \textbf{1}}
+    child { node {\textit{psychological} \textbf{2}}
+      child { node {\textit{emotion} \quad \textbf{3}}
+        child { node[fill=blue!15] {\textit{love} \quad \textbf{4}} }
+      }
+    }
+  };
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[baseline=(current bounding box.north),
+  every node/.style={font=\footnotesize, draw=gray!50, rounded corners=2pt,
+                     fill=white, inner sep=2pt, align=center, minimum width=2.2cm},
+  grow=down, level distance=9.5mm]
+\node[fill=gray!20] {\textit{entity} \quad \textbf{0}}
+  child { node[fill=gray!15] {\textit{physical entity} \textbf{1}}
+    child { node {\textit{object} \quad \textbf{2}}
+      child { node {\textit{food} \quad \textbf{3}}
+        child { node {\textit{fruit} \quad \textbf{4}}
+          child { node[fill=orange!20] {\textit{apple} \quad \textbf{5}} }
+        }
+      }
+    }
+  };
+\end{tikzpicture}
+\end{center}
+\medskip
+\begin{itemize}
+  \item Depth is the shortest path to the root
+  \item \textbf{Prediction}: the metaphor source is deeper than the target
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Depth in Hierarchy}
+  \includegraphics[height=0.9\textheight]{img/depth_comparison_errorbar.png}
+\end{frame}
+
+%%%% --- Synonymy ---
+
+% \begin{frame}{Synonymy Density: How Many Words Share This Meaning?}
+% WordNet groups synonyms into \textbf{synsets}.
+% Synonymy density = number of lemmas in the synset.
+
+% \medskip
+% \begin{tabular}{lc}
+% \toprule
+% Synset & Synonyms \\
+% \midrule
+% \textit{car} & 5 \\
+%   \ \footnotesize (car, auto, automobile, \ldots & \\[2pt]
+%   \ \ \ \footnotesize machine, motorcar) & \\[2pt]
+% \textit{emotion} & 1 \\
+% \textit{fruit} & 1 \\
+% \textit{chestnut (fruit)} & 1 \\
+% \textit{chestnut} (tree) & 2 \\
+% \textit{love} (feeling) & 3 \\
+% \ \footnotesize (love, passion, adoration) & \\
+% \bottomrule
+% \end{tabular}
+% \end{frame}
+
+% \begin{frame}{Synonymy Density: Why Measure It?}
+% Many synonyms $\Rightarrow$ concept is
+% \emph{lexically entrenched} --- many
+% words compete to express it, suggesting
+% high communicative pressure.
+
+% \medskip
+% Concepts used as \textbf{source} or
+% \textbf{target} of tropes may differ:
+% \begin{itemize}
+%   \item Do sources/targets tend to be
+%         more or less lexically rich?
+%   \item Does this differ between
+%         metaphor and metonymy?
+% \end{itemize}
+% \end{frame}
+
+% \begin{frame}{Synonymy density (number of synonyms)}
+%   \includegraphics[height=0.9\textheight]{img/synonyms_comparison_errorbar.png}
+% \end{frame}
+  
+%%%% --- Inclusiveness ---
+
+%%%% --- Sentiment ---
+
+%%%% --- Domains ---
+
+\begin{frame}{Domains: Do Metaphors Cross Domains?}
+\textbf{Example:}
+
+\medskip
+\eng{I ate a \ul{chestnut}} \\
+\hspace{2em} $\to$ \textit{chestnut} (nut) \\
+\hspace{2em} \topic{noun.plant} \quad \dom{gastronomy}
+
+\medskip
+\eng{I pruned the \ul{chestnut} tree} \\
+\hspace{2em} $\to$ \textit{chestnut} (tree) \\
+\hspace{2em} \topic{noun.plant} \quad \dom{plants}
+
+\bigskip
+\textbf{Key question:} \\
+Do metaphors cross domains more than metonyms? \\[4pt]
+\textbf{Theory} (Kövecses): \\
+Metonymy = within-domain \\
+Metaphor = across domains
+\end{frame}
+
+% \begin{frame}{Topic Heatmap for Metaphors}
+%   \includegraphics[height=0.9\textheight]{img/metaphor_topic_heatmap.png}
+% \end{frame}  
+
+% \begin{frame}{Topic Heatmap for Metonyms}
+%  \includegraphics[height=0.9\textheight]{img/metonym_topic_heatmap.png}  
+% \end{frame}
+
+
+\begin{frame}{Do Metaphors Cross Domains?}
+
+
+\medskip
+\begin{itemize}
+  \item \textbf{Same-category rate}: source and target in the same domain
+  % \item \textbf{NMI} (Normalized Mutual Information): if you know the source category, how well can you predict the target?
+  % \\      \quad{\small(0 $=$ no help at all;\; 1 $=$ perfectly predictable)}
+\end{itemize}
+
+% \begin{tabular}{lcc cc}
+% \toprule
+% & \multicolumn{2}{c}{\textit{WN Topics} (26)}
+% & \multicolumn{2}{c}{\textit{XWND Domains} (170)} \\
+% \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+% & {\color{metaBlue}Metaphor} & {\color{metoRed}Metonymy}
+% & {\color{metaBlue}Metaphor} & {\color{metoRed}Metonymy} \\
+% \midrule
+% Same-cat.\ rate
+%   & 0.42 & 0.28   & 0.11 & 0.21 \\
+% NMI
+%   & 0.26 & 0.19   & 0.32 & 0.41 \\
+% \bottomrule
+% \end{tabular}
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+& \multicolumn{2}{c}{\textit{XWND Domains} (170)} \\
+\cmidrule(lr){2-3}
+& {\color{metaBlue}Metaphor} & {\color{metoRed}Metonymy} \\
+\midrule
+Same-cat.\ rate    & 0.11 & 0.21 \\
+%MI               & 0.32 & 0.41 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+Metonymy stays within a domain nearly \textbf{twice} as often as metaphor: 21\% against 11\%
+
+% \medskip
+
+% \textbf{Why do WN topics mislead?}\\
+% Lexicographer files group words with similar meanings, but not
+% necessarily about different things.  They are also quite broard (26 topics for nouns).  XWND domains reflect broader conceptual
+% structure, not lexical organisation, with more fine-grained description (170 domains).
+
+\end{frame}
+
+
+
+
+\begin{frame}{The Source is More Frequent}
+  \begin{center}\small
+    \input{trope-frequency}
+  \end{center}
+  \begin{itemize}
+  \item The source is more frequent about three times in four
+  \item \eng{mouth} `opening for food': 48 times in SemCor
+    \begin{itemize}
+    \item metaphor `mouth of a river': 2 \qquad metonymy `lips': 12
+    \end{itemize}
+  \item An exception: \eng{heart} `organ' 25, `seat of feelings' 42
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Structural Patterns: What the Numbers Show}
+  \begin{itemize}
+  \item Metonyms are slightly further apart: 10.6 steps against 9.6
+    \begin{itemize}
+    \item The prediction fails
+    \item Metonymy links different kinds of things (plant and food)
+    \end{itemize}
+  \item Metonyms share a domain twice as often: 21\% against 11\%
+    \begin{itemize}
+    \item As \citet{Kovecses2010Metaphor} predicted
+    \end{itemize}
+  \item The source sense is the more frequent one: 76--78\% in English
+  \item The source is more general than the target, more so for metaphors
+  \item Depth, inclusiveness and sentiment differ, but with negligible effect size
+  \end{itemize}
+\end{frame}
+
+\section{Cross Lingual Exploration}
+\begin{frame}{Can we see how English metaphors are used cross-lingually?}
+  \begin{itemize}
+  \item Are two linked senses translated with the same word?
+    \begin{itemize}
+    \item If so, the metaphor or metonymy holds in that language too
+    \end{itemize}
+  \item \eng{mouth} ``opening for food'' is extended to ``opening of a bottle''
+    \begin{itemize}
+    \item Also in Chinese (\cn{口}, \cn{瓶口}), Japanese (\ja{口}) and Italian (\eng{bocca})
+    \item 10 of the 14 languages that have both senses
+    \end{itemize}
+  \item Not all tropes are shared
+    \begin{itemize}
+    \item \eng{mouth} ``cheeky reply'' (\eng{don't give me any mouth}): 1 of 18 languages
+    \end{itemize}
+  \item ChainNet is made for English, but many of its tropes should work in other languages
+  \item If only we had a large collection of lexicons, linked by senses to English!
+  \end{itemize}
+\end{frame}
+
+\subsection{The Open Multilingual Wordnet}
+\begin{frame}{Wordnets and the Open Multilingual Wordnet}
+  \begin{itemize}
+  \item A \txx{wordnet} groups words into \txx{synsets}, one for each concept
+  \item The \txx{Open Multilingual Wordnet} links wordnets for many
+    languages to the English senses \citep{Bond:Foster:2013}
+  \item If two English senses share a translation, that language makes the same connection
+    \begin{itemize}
+    \item So translations show how far English tropes travel
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+% \begin{frame}
+% \frametitle{Conclusion of the Introduction}
+
+% \begin{itemize}
+%     \item Wordnets are essential resources for understanding the semantic structure of languages.
+%     \item They support a wide range of applications in NLP, linguistics, and AI.
+%     \item Wordnets are now being developed for many languages, including those with limited resources.
+%     \item Multilingual wordnets enable cross-linguistic research and better understanding of language relationships.
+%     \item Wordnets contribute to preserving linguistic diversity by documenting and organizing lexical data.
+% \end{itemize}
+% \end{frame}
+
+
+\begin{frame}{Measure the translation overlap with OMW}
+  \begin{itemize}
+  \item For each pair of senses of an English word
+    \begin{itemize}
+    \item Look up the translations of each sense
+    \item Measure the overlap (Jaccard similarity)
+    \item Note if ChainNet links the senses
+    \end{itemize}
+  \item \eng{mouth} has three senses in the Chinese wordnet (eight in English)
+    \begin{enumerate}
+    \item the opening for food: \cn{\emp{口}, 口腔, \emp{嘴}}
+    \item the lips: \cn{\emp{口}, \emp{嘴}, 嘴巴}
+    \item a person to feed: \cn{\emp{口}}
+    \end{enumerate}
+  \item Overlap
+    \begin{itemize}
+    \item 1--2 (metonymy): 2 shared of 4 words = 0.50
+    \item 1--3 (metonymy): 1 of 3 = 0.33
+    \item 2--3 (2 links apart): 1 of 3 = 0.33
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{\protect\eng{story} in Cantonese}
+  \begin{center}\small
+    \begin{tabular}{lll}
+      \toprule
+      & Sense of \eng{story} & Cantonese wordnet \\
+      \midrule
+      1 & a piece of fiction & \yue{\emp{古仔}, \emp{故事}} \\
+      2 & an account of what happened & \yue{\emp{古仔}, \emp{故事}, 敘述, 旁白} \\
+      3 & a record of past events & \yue{\emp{古仔}, \emp{故事}, 歷史, 來歷, 經歷, 記事, 記錄} \\
+      4 & a trivial lie & \yue{\emp{古仔}, 大話} \\
+      5 & a floor of a building & \yue{層, 樓, 一層, 層樓, 一層樓} \\
+      \bottomrule
+    \end{tabular}
+
+    \medskip
+    \begin{tabular}{llrr}
+      \toprule
+      Pair & ChainNet & Overlap & Languages \\
+      \midrule
+      1--2 & metonymy & 0.50 & 17 of 23 \\
+      1--4 & metaphor & 0.33 & 10 of 19 \\
+      1--3 & metaphor & 0.29 & 15 of 23 \\
+      2--3 & 2 links apart & 0.22 & 20 of 35 \\
+      1--5 & homonyms & 0.00 & 0 of 22 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Translations of the senses of \protect\eng{cherry}}
+  \begin{center}
+ \small 
+  \begin{tabular}{llllll}% \toprule
+    Sense & Mandarin & Japanese & Finnish & Italian & Portuguese \\ \midrule
+
+    \sense{cherry}{1}   & \cn{樱桃木} & \ja{桜}, \ul{\ja{桜材}} & kirsikkapuumetsä & ciliegio  & cerejeira \\
+
+    \sense{cherry}{2}  & \cn{樱桃树} & \ja{桜, 櫻} & kirsikkapuu & ciliegio  &  cerejeira\\
+
+    \sense{cherry}{3}  & \cn{樱桃}  & \ja{桜桃, 桜ん坊} & kirsikka & cerasa , ciliegia  & ginja , cereja \\
+
+    \sense{cherry}{4} &  \ul{\cn{樱桃红}} & \ul{\ja{桜ん坊色}}   &  kirsikanpunainen & ciliegia,  rosso ciliegia & cereja\ %\bottomrule
+  \end{tabular}
+\end{center}
+
+\begin{itemize}
+\item Metonymy unmarked in English is marked elsewhere (\ja{桜材}, \cn{樱桃红})
+\item English synonyms show it too (\eng{cherry tree})
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{We do this for 66 wordnets}
+  \begin{itemize}
+  \item The wordnets listed in Cygnet: 66 languages, the largest wordnet for each
+  \item We only count a pair if both senses have a translation
+    \begin{itemize}
+    \item Japanese has both for 22,061 of the 35,621 pairs
+    \end{itemize}
+  \item We divide by the average overlap for all pairs
+  \item Most wordnets are built by translating the English synsets
+    \begin{itemize}
+    \item Some translate word by word, and copy the English senses
+    \end{itemize}
+  \item We report 44 languages, and set aside 22
+    \begin{itemize}
+    \item 15 have fewer than 100 pairs for a trope (Korean, Old Irish, \ldots)
+    \item 7 follow English
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Welsh follows English}
+  \begin{center}\small
+    \begin{tabular}{lll}
+      \toprule
+      English & Two unrelated senses & Welsh, for both \\
+      \midrule
+      \eng{date} & fruit; appointment & dad, dyddiad, oed \\
+      \eng{bill} & banknote; beak of a bird & bilo \\
+      \eng{temple} & place of worship; side of the forehead & canwe, syns, teml \\
+      \eng{lock} & fastener; curl of hair & clo, loc \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+  \item None of these pairs shares a word in the 44 languages we keep
+  \item In Welsh, 2,702 of 2,905 homonym pairs share a word: 93\%
+    \begin{itemize}
+    \item The same for Uzbek, Coptic, Abui, French, Afrikaans and Latvian
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Metonymy Overlaps More: 41 of 44}
+  \begin{center}
+    \includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{img/trope-overlap-scatter.pdf}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Which Tropes Travel?}
+  \begin{center}\small
+    \begin{tabular}{lllr}
+      \toprule
+      & Word & Senses & Languages \\
+      \midrule
+      Metaphor & \eng{horse} & animal; chess piece & 27 of 34 \\
+               & \eng{mouse} & rodent; computer mouse & 24 of 31 \\
+               & \eng{root} & part of a plant; ancestor & 0 of 36 \\
+               & \eng{coat} & garment; layer of paint & 1 of 35 \\
+      \midrule
+      Metonymy & \eng{history} & past events; the discipline & 31 of 33 \\
+               & \eng{fish} & animal; food & 30 of 34 \\
+               & \eng{timber} & wood; forest & 0 of 32 \\
+               & \eng{steel} & metal; sword & 1 of 37 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+  \item \txx{Languages}: how many use one word for both senses, of those with both
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Same Order in Every Family}
+  \begin{center}\small\setlength{\tabcolsep}{4pt}
+    \input{trope-overlap-by-group}
+  \end{center}
+  \begin{itemize}
+  \item Metonymy is more likely to hold cross-linguistically
+  \item Size makes little difference (large to small: 1.62, 1.53, 1.52)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Chain Distance: \protect\eng{arm}}
+  \begin{center}\small
+    \begin{tabular}{lllr}
+      \toprule
+      ChainNet & Sense & Sense & Languages \\
+      \midrule
+      Metonymy & limb & arm of a chair & 10 of 19 \\
+               & limb & sleeve & 4 of 34 \\
+      Metaphor & limb & projection like an arm & 15 of 21 \\
+               & limb & branch of an organization & 0 of 26 \\
+      2 links apart & arm of a chair & projection like an arm & 9 of 17 \\
+               & sleeve & branch of an organization & 0 of 24 \\
+      Homonyms & limb & weapon & 0 of 35 \\
+               & sleeve & weapon & 1 of 35 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+  \item Single pairs vary a lot: the pattern shows in the averages
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Overlap Falls along the Chain}
+  \begin{center}
+    \includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{img/trope-overlap-chain.pdf}
+  \end{center}
+  \begin{itemize}
+  \item Unlinked pairs, split by how far apart ChainNet puts the senses
+  \item Metaphor $>$ 2 links apart $>$ 3 or more: in all 44 languages
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Discussion}
+  \begin{itemize}
+  \item Linked senses share translations more than unlinked ones: in all 44 languages
+  \item Metonymy more than metaphor: in 41 languages
+    \begin{itemize}
+    \item Not in Norwegian Bokmål, Irish and Zulu
+    \end{itemize}
+  \item How a wordnet was built matters more than its size
+    \begin{itemize}
+    \item Seven copy the English senses: their scores are close to 1.0
+    \end{itemize}
+  \item A better measure needs tropes marked in each language
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Patterns can be used Generatively}
+  \begin{itemize}
+  \item A word of type \lnk{food} may also name a plant
+    \begin{itemize}
+    \item Useful for analyzing texts that otherwise don't make sense
+    \item Can be used to analyse humour and word play \\
+    \end{itemize}
+  \end{itemize}
+
+  \begin{center}
+    \includegraphics[width=0.5\textwidth]{img/spaghetti-tree.png} \\
+    \href{https://en.wikipedia.org/wiki/Spaghetti-tree_hoax}{BBC Spaghetti Tree hoax (1957)}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Marking Tropes in More Languages}
+   \begin{tcolorbox}
+   \includegraphics{img/yami_cropped.png} \textit{yami}  \hfill (Japanese)\\ %闇 
+   \wns{yami}{1} --- absence of light or illumination  \hfill (Japanese wordnet)\\
+     \wns{yami}{2} --- an unilluminated area “he moved off into the darkness” \hfill (Japanese wordnet)\ \\
+     \wns{yami}{3} --- absence of moral or spiritual values “the powers of darkness”  \hfill (Japanese wordnet)\\\
+    \onew{\wns{yami}{4} --- an illegal market [\ldots ]} \hfill (not in English)
+  \end{tcolorbox}
+ \begin{tcolorbox}
+     \wns{yami}{1} $\rightarrow$  \wns{yami}{2} (metonymy) \\
+     \wns{yami}{1} $\rightarrow$  \wns{yami}{3} (metaphor) \\
+     \wns{yami}{3} $\rightarrow$  \wns{yami}{4} (metaphor)
+   \end{tcolorbox}
+   We can start by projecting from English, then use the morphological patterns, \ldots
+\end{frame}
+
+ 
+
+
+  
+
+
+\begin{frame}{LLMs Follow English}
+   \begin{exe}
+     \ex \eng{Han skød hendes argumenter ned.} \hfill Danish
+     \trans He shot down her arguments.
+   \end{exe}
+  \begin{itemize}
+  \item Explained correctly: \textbf{physical attack} $\rightarrow$ \textbf{argument}
+  \end{itemize}
+  \begin{exe}
+    \ex \eng{Han har rent mel i posen.} \hfill Danish
+    \trans He has nothing to hide (Lit: He has clean flour in the bag.)
+  \end{exe}
+  \begin{itemize}
+  \item Explained as “being prepared or well-supplied”: plausible, and wrong
+  \end{itemize}
+  \medskip
+  ChatGPT-4o mini and Llama 3.1 explain Danish metaphors far better when
+  English has them too \citep{Pedersen:Soerensen:Nimb:Hansen:Olsen:Al-Laith:2025}
+\end{frame}
+
+\section{Conclusions}
+
+
+
+\begin{frame}{A Skeptic Would Say}
+  \begin{itemize}
+  \item ``The wordnets are translated from English''
+    \begin{itemize}
+    \item We leave out the seven that copy English senses
+    \item Unrelated senses rarely share a word: homonyms 0.35
+    \end{itemize}
+  \item ``ChainNet is one annotator's view of English''
+    \begin{itemize}
+    \item Agreement is 70\% between annotators, 81\% for the same one
+    \item Overlap falls along the chain in all 44 languages
+    \end{itemize}
+  \item ``Wordnet lists the frequent sense first, so annotators chose it as the source''
+    \begin{itemize}
+    \item Possible: the sense order follows SemCor
+    \item The other corpora agree, but they are not independent
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}
+\item In every language, linked senses share more translations than unlinked ones
+\item Metonymy (association, contiguity) is \txx{more universal}
+  \begin{itemize}
+  \item Overlap 1.55 times the baseline
+  \end{itemize}
+\item Metaphor (analogy, cultural framing) is \txx{more language specific}
+  \begin{itemize}
+  \item Overlap 1.28 times the baseline
+  \end{itemize}
+\item Overlap falls with every link in the chain: homonyms overlap least (0.35)
+\item The source sense is the more frequent one: three times in four, in five languages
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Where do we go from here?}
+  \begin{itemize}
+  \item We build and pass on knowledge through language, much of it through metaphor
+  \item Metaphors are tied to culture: \eng{rent mel i posen} needs Danish flour
+    \begin{itemize}
+    \item And the same language speakers will have many sub-cultures
+    \end{itemize}
+  \item Understanding cross-linguistic differences will help us understand cross-cultural differences
+%  \item Current metaphor research does not give us the comprehensive view we need to do this
+  \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{Thanks and Resources}
+
+  \begin{itemize}
+  \item Thanks to the Education University of Hong Kong for supporting this visit
+  \item Thanks to everyone who has worked on these
+    resources, especially  Rowan Hall Maudslay, Luís Morgado da Costa and Joanna Ut-Seong Sio.
+  \item Parts of this talk were presented at the 2026 LOT winter
+    school Schultink lecture, 
+    RegICON 2025 and Sprogteknologisk Konference 2024
+  \item If you are interested in wordnets or metaphor, come and talk to me!
+  \end{itemize}
+  \medskip
+  \hrule
+  \medskip
+  \begin{itemize}
+  \item ChainNet: \url{https://github.com/rowanhm/ChainNet}
+    \begin{itemize}
+    \item chainnet-xling: \url{https://github.com/bond-lab/chainnet-xling}
+    \end{itemize}
+  \item Open Multilingual Wordnet: \url{https://omwn.org}
+  \end{itemize}
+
+  
+\end{frame}
+
+%%%% --- Backup slides (cut from the main talk for time) ---
+
+\begin{frame}{Backup slides}
+  \begin{center}
+    \Large Backup slides
+  \end{center}
+\end{frame}
+
+\begin{frame}{Exploit wordnet for a richer view}
+  \begin{itemize}
+  \item Once we have senses, we can look at supersenses
+    \begin{tcolorbox}
+      \wns{darkness}{1} (\topic{state}) $\rightarrow$  \wns{darkness}{3} (\topic{state})  \\
+      \wns{darkness}{1} (\topic{state}) $\rightarrow$  \wns{darkness}{4} (\topic{cognition}) 
+    \end{tcolorbox}
+   \item Or indeed any hypernym
+    \begin{tcolorbox}
+      \wns{darkness}{1} (illumination|state|attribute|TOP)  $\rightarrow$ \\
+      \hspace*{1em} \wns{darkness}{3} (wickedness|condition|state|attribute|TOP)  \\
+      \wns{darkness}{1} (illumination|state|attribute|TOP)) $\rightarrow$  \\
+       \hspace*{1em} \wns{darkness}{4} (unenlightenment|ignorance|knowledge|\ldots{}|T.) 
+    \end{tcolorbox}
+  \item We will use these to establish Conceptual Metaphor Labels
+    \begin{tcolorbox}
+      \wns{darkness}{1} $\rightarrow$  \wns{darkness}{3}  = GOODNESS IS LIGHT  \\
+      \wns{darkness}{1} $\rightarrow$  \wns{darkness}{4}  =  UNDERSTANDING IS LIGHT
+    \end{tcolorbox}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Inclusiveness: How Much of the Conceptual Space Does It Cover?}
+If concept $c$ has $n$ descendants (direct + indirect)
+among $N$ total noun synsets:
+\[
+  \mathrm{inclusiveness}(c) = -\log\!\left(\frac{n+1}{N}\right)
+\]
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Concept & Desc.\ $n$ & Incl. \\
+\midrule
+\textit{entity} (root) & 82{,}114 & $\approx$ 0.0 \\
+\textit{animal}        & $\approx$8{,}000 & $\approx$ 2.3 \\
+\textit{dog}           & $\approx$60  & $\approx$ 7.0 \\
+\textit{poodle} (leaf) & 0        & $\approx$ 11.3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+{\small $N = 82{,}115$ noun synsets in \texttt{omw-en:1.4}}
+\end{frame}
+
+\begin{frame}{Inclusiveness: General vs Specific}
+\textbf{Low} value ($\approx 0$) = very \emph{general} concept \\
+\textbf{High} value ($\approx 11$) = very \emph{specific} concept
+
+\medskip
+Finer-grained than simple depth:
+two concepts at the same depth can
+have very different numbers of
+descendants.
+
+\medskip
+\textbf{Prediction}: tropes map
+\emph{from} inclusive (general) sources
+\emph{to} specific targets
+\end{frame}
+
+\begin{frame}{Inclusiveness (Low is general --- High is specific)}
+  \includegraphics[height=0.9\textheight]{img/inclusiveness_comparison_errorbar.png}
+\end{frame}
+
+\begin{frame}{Sentiment: Is the Concept Positive or Negative?}
+From \citet{Bond:Choo:2022}: a sense-level
+lexicon built by combining hand-crafted
+lexicons and a sense-tagged corpus, then
+propagating scores across the WordNet graph.
+
+\begin{center}
+  
+\begin{tabular}{lc}
+\toprule
+Sense & Score \\
+\midrule
+\textit{love} (feeling) & $+0.52$ \\
+\textit{victory} (success) & $+0.38$ \\
+\textit{table} (furniture) & $\phantom{+}0.00$ \\
+\textit{prison} (building) & $-0.31$ \\
+\textit{murder} (killing) & $-0.75$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+\textbf{Baseline}: mean score of all single-word nouns $= -0.045$\\
+{\small (slight negativity bias in the lexicon)}
+\end{frame}
+
+\begin{frame}{Sentiment: Scale and Prediction}
+\begin{center}
+\begin{tikzpicture}
+% x-coords = sentiment score × 2.5 cm
+\draw[thick, -{stealth}] (-4.5,0) -- (4.75,0);
+\foreach \x/\l in {-3.75/{$-1$}, 0/{$0$}, 3.75/{$+1$}} {
+  \draw (\x, 0.06) -- (\x, -0.06);
+  \node[font=\small] at (\x, -0.32) {\l};
+}
+\node[font=\small, align=center] at (-3.75, 0.50) {very\\neg.};
+\node[font=\small]               at (0,     0.50) {neutral};
+\node[font=\small, align=center] at ( 3.75, 0.50) {very\\pos.};
+% dots: murder −1.125×2.5=−2.81, table 0→0, victory 1.17×2.5=2.93
+\fill[metoRed!80]  (-2.8125, 0) circle (3pt);
+\node[below=15pt, font=\footnotesize] at (-2.8125, 0) {\textit{murder}};
+\fill[gray!60]     (0,       0) circle (3pt);
+\node[below=15pt, font=\footnotesize] at (0,       0) {\textit{table}};
+\fill[metaBlue!80] ( 2.925,  0) circle (3pt);
+\node[below=15pt, font=\footnotesize] at ( 2.925,  0) {\textit{victory}};
+% noun average: −0.067×2.5=−0.168
+\draw[dashed, gray] (-0.168, -0.65) -- (-0.168, 0.70)
+  node[above, font=\footnotesize, gray] {noun avg.};
+\end{tikzpicture}
+\end{center}
+
+\medskip
+Coverage: 68\% of source senses, 52\% of target senses annotated.
+
+\medskip
+\textbf{Prediction}: tropes may prefer more neutral/positive source concepts
+\end{frame}
+
+\begin{frame}{Sentiment (-1.0 to +1.0)}
+  \includegraphics[height=0.9\textheight]{img/sentiment_comparison_errorbar.png}
+\end{frame}
+
+\begin{frame}{Domains: Two Classification Systems}
+\textbf{WordNet topics} (lexicographer files)\\[2ex]
+{\small 45 broad editorial labels assigned during WordNet construction
+(e.g.\ \topic{noun.animal}, \topic{noun.artifact}, \topic{noun.cognition}).\\
+Designed to organise lexicographic work ---
+\emph{not} cognitive conceptual domains.}
+
+\medskip
+\textbf{eXtended WordNet Domains} \citep{10.1007/978-3-642-28604-9_2}\\[2ex]
+{\small 170 subject-domain labels from the Dewey Decimal Classification
+(e.g.\ \dom{gastronomy}, \dom{medicine}, \dom{sport}, \dom{animals}).\\
+Propagated to all 82k noun synsets by a graph-based algorithm
+(UKB) using WordNet relations + gloss links.}
+
+\medskip
+Each synset is assigned its \textbf{highest-scoring} domain.
+\end{frame}
+
+\begin{frame}{Wordnets in the world 2008}
+\begin{center}
+   \noindent\includegraphics[width=1.0\textwidth]{img/wns-2008}
+\end{center}
+Green is free; Blue is research only; Brown costs money
+\end{frame}
+
+\begin{frame}{Wordnets in the world 2023}
+\begin{center}
+   \noindent\includegraphics[width=1.0\textwidth]{img/wns-2023}
+\end{center}
+Green is free; Blue is research only; Brown costs money
+\end{frame}
+
+\begin{frame}{The situation is much better!  But not perfect}
+  
+\begin{itemize}
+\item The map shows the situation only for the major language for each country
+  \begin{itemize}
+  \item India has over 450 living languages
+  \item Indonesia has over 700 living languages
+  \item Australia has over 100 indigenous languages and probably at least that many immigrant languages
+  \item Even Czechia recognizes Belarusian, German, Polish, Hungarian, Ukrainian and  Vietnamese as official minority languages
+  \end{itemize}
+\item We are missing most of the world's languages
+  \begin{itemize}
+  \item Most wordnets start by exploiting existing resources
+    \begin{itemize}
+    \item  bootstrap off English
+    \end{itemize}
+  \item But most of the world's languages do not have lexicons linked
+    to English!
+  \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{How are wordnets built?}
+
+  \begin{itemize}
+  \item Most new wordnets built by the \txx{expand} method --- the
+    structure of English is used as a base, and new lemmas are added to the synsets
+  \item Some wordnets are built by the \txx{merge} method --- an existing lexical resource is merged with the English Wordnet
+  \item The IndoWordnet \citep{Bhattacharyya:2010} used a clever hybrid
+    \begin{itemize}
+    \item a new structure was made for Hindi, using existing lexical resources 
+    \item other Indic languages used this as a base for expand 
+    \item but it is not under an open license, \ldots
+    \end{itemize}
+
+  \end{itemize}
+  
+So we have many lexicons, linked to English senses, of various sizes and qualities, built with different methods by different people, \ldots
+  
+\end{frame}
+
+\begin{frame}{The size of the wordnet makes little difference}
+  \begin{center}\small\setlength{\tabcolsep}{4pt}
+    \input{trope-overlap-by-size}
+  \end{center}
+  \begin{itemize}
+  \item The pairs with both senses translated vary from 1,043 (Norwegian
+    Bokmål) to 35,621 (Finnish)
+  \item On average 20\% of unlinked pairs share a word, 34\% of metaphor
+    pairs and 41\% of metonymy pairs
+    \begin{itemize}
+    \item Japanese: 26\%, 41\% and 53\%
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Ongoing Research to Find Patterns}
+  
+\begin{itemize}
+\item We can make a searchable database where the edges are decorated by the morphological differences
+  \begin{itemize}
+  \item So we can see all pairs linked by \dff{en:+ tree} or \dff{da:+træ} 
+  \item The nodes link to synsets, so we can look
+    up supertypes: we can say this link is of type  \lnk{food:plant}
+  \\ or  \lnk{plant is food} in the cognitive linguistic style
+  \item Another way to group the tropes together in families
+  \item Similar to \citet{Stoyanova:Mititelu:Leseva:Iordachioaia:2025}
+  \end{itemize}
+\item Other people have done this top down \cite[e.g start at \lnk{food:plant} and looked for examples]{khishigsuren_bella_brochhagen_marav_giunchiglia_batsuren_2022} 
+\item With ChainNet we can go bottom-up and find many more patterns
+  \begin{itemize}
+  \item We can use multi-lingual features
+  \item We need to investigate methods of clustering
+  \item We need to find a good way of evaluating
+  \end{itemize}
+\item We are linking this with our mapping to Conceptual Metaphors
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Corpus-attested lexicalized metaphors for many languages: a range of views}
+
+   \includegraphics[width=0.5\textwidth]{img/bond_metaphor_plain.png} \hfill
+
+   \begin{center}
+        \includegraphics[width=0.5\textwidth]{img/bond_metaphor_isl.png} \hfill
+   \end{center}
+
+ \hfill  \includegraphics[width=0.5\textwidth]{img/bond_metaphor_desert.png}
+% %  \caption{Corpus-attested lexicalized metaphors for many languages: a range of views}\label{fig:multi}
+\end{frame}
+
+\begin{frame}{Metaphor in Large Language Models}
+  \begin{itemize}
+  \item Because these tropes are so established, LLMs capture the
+    patterns well, and can generalise to novel examples, at least for languages with a lot of online data
+  \item E.g. For Spanish, \citet{puraivan2024metaphor} found ChatGPT
+    could differentiate literal from metaphorical senses with an
+    accuracy of 85-88\% (on a small dataset)
+    \begin{itemize}
+    \item This is high enough to cause \txx{automation blindness}
+    \item It is very hard for a human to spot mistakes
+    \end{itemize}
+  \item There are also interesting questions of how much metaphor
+    interpretation in multilingual models is effected by other languages
+    \\ The DanNet group have found metaphors in Danish not found in English are less likely to be recognized
+
+  \end{itemize}%     
+
+  
+ \end{frame}
+
+ \begin{frame}{Evaluating LLM-Generated Explanations of Metaphors
+     \citep{Pedersen:Soerensen:Nimb:Hansen:Olsen:Al-Laith:2025} }
+
+\begin{itemize}
+  \item Metaphors have culturally distinct imagery and semantics (e.g., agricultural or national norms).
+  \item Standard benchmarks (often English-centric) may hide biases against medium-resource languages.
+  \item  LLMs may transfer English knowledge inappropriately to other languages.
+\end{itemize}
+
+\smallskip
+\textbf{Models evaluated:}
+\begin{itemize}
+  \item \textbf{ChatGPT-4o mini} via web/API (multilingual, but English-heavy training)
+  \item \textbf{Llama 3.1 405B}, large open model (multilingual but likewise English-biased).
+\end{itemize}
+
+\smallskip
+Tested on a  culturally sensitive evaluation dataset of Danish metaphors \& model explanations.
+\end{frame}
+
+\begin{frame}{Dataset and Experimental Design}
+
+  \textbf{Metaphor dataset:} 150 Danish expressions
+  \begin{itemize}
+  \item 75 single-word metaphors + 75 multiword idioms 
+  \item Divided into:
+    \begin{itemize}
+    \item \textbf{Culture-specific} Danish metaphors (e.g., farming/nautical, social norms)
+    \item \textbf{Cross-cultural} ones shared with English
+    \end{itemize}
+  \item Validated by native speakers and bilingual informants
+  \end{itemize}
+
+\medskip
+\textbf{Prompting setup:}
+\begin{itemize}
+\item Four prompt variants:
+  \begin{itemize}
+  \item In isolation vs. with context
+  \item Danish vs. English prompt language
+  \end{itemize}
+\item Each model generated 600 explanations (all combinations)
+\end{itemize}
+
+\medskip
+\textbf{Evaluation:}
+\begin{itemize}
+  \item Human expert judges explanations on a 4-point qualitative scale
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Key Findings and Discussion}
+
+\textbf{Main results:}
+\begin{itemize}
+  \item Both models explain \textbf{cross-cultural metaphors} far better than culture-specific ones
+  \item Models show a strong \textbf{English bias} — higher quality explanations are produced when metaphors overlap with English
+  \item Culture-specific sentiment and nuance are often lost in translation
+\end{itemize}
+
+\medskip
+\textbf{Implications:}
+\begin{itemize}
+  \item Bias arises not only from data distribution but also from \emph{erroneous transfer} of English metaphorical knowledge. 
+  \item Culturally grounded metaphor understanding in non-English languages remains a challenge for current multilingual LLMs
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks]{We used these Wordnets}
+  \small
+  \begin{itemize}
+  \item English \citep{_Fellbaum:1998} and the largest wordnet for each of 66 languages:
+Abui \citep{kratochvil-morgado-da-costa-2022-abui},
+Albanian \citep{Ruci:2008},
+Arabic \citep{Black:Elkateb:Rodriguez:Alkhalifa:Vossen:Pease:Bertran:Fellbaum:2006,Abouenour:Bouzoubaa:Rosso:2013},
+Basque \citep{Pociello:Agirre:Aldezabal:2011},
+Bulgarian \citep{Simov:Osenova:2010},
+Cantonese \citep{sio-costa-2019-building},
+Catalan and Spanish \citep{Gonzalez-Agirre:Laparra:Rigau:2012},
+Chinese \citep{Wang:Bond:2013},
+Coptic \citep{slaughter-etal-2019-making},
+Croatian \citep{Oliver:Sojat:Srebacic:2015},
+Danish \citep{Pedersen:2009},
+Dutch \citep{postma-etal-2016-open},
+Estonian \citep{orav-etal-2018-estonian},
+Finnish \citep{Linden:Carlson:2010},
+French \citep{Sagot:Fiser:2008},
+Galician \citep{gomez-guinovart:solla-portela:2018},
+German \citep{siegel:bond:2021},
+Greek \citep{greek-blitsas-grigoriadou-2011-greek},
+Hebrew \citep{Ordan:Wintner:2007},
+Hungarian \citep{mihaltz:hatvani:kuti:szarvas:csirik:proszeky:varadi:2008},
+Icelandic \citep{Sigmundsson:1985},
+Indonesian and Malay \citep{Noor:Sapuan:Bond:2011},
+Irish \citep{mccrae:2026},
+Italian \citep{Pianta:Bentivogli:Girardi:2002},
+Japanese \citep{Isahara:Bond:Uchimoto:Utiyama:Kanzaki:2008},
+Kurdish \citep{w14-0101},
+Latin \citep{mambrini:passarotti:litta:moretti:2021},
+Latvian \citep{paikens-etal-2023-latvian},
+Lithuanian \citep{Garabik:Pileckyte:2013},
+Northern Sotho, Tswana, Venda, Xhosa and Zulu \citep{bosch:griesel:2017},
+Norwegian Nynorsk \citep{Fjeld:Nygaard:2009},
+Old Javanese \citep{moeljadi-aminullah-2020-building},
+Polish \citep{maziarz-etal-2016-plwordnet,rudnicka-etal-2025-plwordnet},
+Portuguese \citep{Paiva:Rademaker:2012},
+Romanian \citep{tufis:mititelu:2015},
+Russian \citep{russian-loukachevitch-gerasimova-2019-linking},
+Slovenian \citep{cibej:2023:oswn},
+Swedish \citep{Borin:Forsberg:Lonngren:2013},
+Tatar \citep{kirillovich:shaekhov:galieva:nevzorova:ilvovsky:loukachevitch:2021},
+Thai \citep{Thoongsup:Charoenporn:Robkop:Sinthurahat:Mokarat:Sornlertlamvanich:Isahara:2009},
+Turkish \citep{bakay-etal-2021-turkish}
+and Uzbek \citep{agostini-etal-2021-uzwordnet}.
+  \item From the TUFS basic vocabulary \citep{Bond:Nomoto:Costa:Bond:2020}:
+    Assamese, Burmese, Khmer, Korean, Lao, Tagalog, Urdu and Vietnamese
+  \item The release names no publication for:
+    Afrikaans, Ancient Greek, Mongolian, Norwegian Bokm\r{a}l, Old Irish,
+    Scottish Gaelic, Slovak, Ukrainian, Welsh and White Hmong
+  \item The list is Cygnet's \texttt{wordnets.toml}: \url{https://github.com/omwn/cygnet}
+  \item We used the python \defn{wn} module \citep{Goodman:Bond:2021}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Overlap for each language}
+  \footnotesize\setlength{\tabcolsep}{3pt}
+  \begin{center}
+    \input{trope-overlap-languages}
+  \end{center}
+\end{frame}
+
+\begin{frame}[allowframebreaks]
+        \frametitle{References}
+        \footnotesize
+        \bibliographystyle{aclnat}
+        \bibliography{abb,mtg,ling,nlp,wordnets}
+\end{frame}
+
+
+\end{document}
+
+%%% Local Variables: 
+%%% coding: utf-8
+%%% mode: latex
+%%% TeX-PDF-mode: t
+%%% TeX-engine: xetex
+%%% End: 
