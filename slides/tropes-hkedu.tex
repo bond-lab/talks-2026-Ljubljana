@@ -103,6 +103,8 @@
 \newfontfamily\yuefont{Noto Sans CJK HK}
 \newcommand{\yue}[1]{{\yuefont #1}}        % Cantonese
 \newcommand{\ara}[2][2cm]{\includegraphics[height=#1]{img/arasaac/#2}}
+\newcommand{\third}[1]{\makebox[0.32\textwidth][c]{#1}} % equal thirds, for the opening
+\newcommand{\half}[1]{\makebox[0.48\textwidth][c]{#1}}
 \newcommand{\aracredit}{\vfill {\tiny Pictograms: Sergio Palao, ARASAAC
     (\url{arasaac.org}), Government of Aragón, CC BY-NC-SA}}
 
@@ -112,20 +114,26 @@
 
 \begin{frame}{One word, three meanings: \eng{chicken}}
   \begin{center}
+    \setlength{\tabcolsep}{0pt}
     \begin{tabular}{ccc}
-      \ara[2.1cm]{4952} & \ara[2.1cm]{2403} & \onslide<2->{\ara[2.1cm]{10208}} \\
+      \third{\ara[1.9cm]{4952}} & \third{\ara[1.9cm]{2403}} & \onslide<2->{\third{\ara[1.9cm]{10208}}} \\
       the meat & \textbf{the bird} & \onslide<2->{a coward} \\
-      \cn{鸡} & \cn{鸡} & \onslide<2->{\cn{胆小鬼} {\footnotesize `small-gall ghost'}} \\[1ex]
-      \multicolumn{2}{c}{\textcolor{metoRed}{$\longleftarrow$ metonymy}}
-      & \onslide<2->{\textcolor{metaBlue}{metaphor $\longrightarrow$}} \\
-      \multicolumn{2}{c}{\textcolor{metoRed}{same word in 21 of 24 languages}}
+      \yue{雞} \eng{gai1} & \yue{雞} \eng{gai1}
+      & \onslide<2->{\yue{鵪鶉} \eng{am1 ceon1} {\footnotesize `quail'}} \\
+      & & \onslide<2->{\third{\footnotesize \yue{騰雞} \eng{tang4 gai1} `trembling chicken'}} \\
+    \end{tabular}
+
+    \begin{tabular}{cc}
+      \half{\textcolor{metoRed}{$\longleftarrow$ metonymy}}
+      & \onslide<2->{\half{\textcolor{metaBlue}{metaphor $\longrightarrow$}}} \\
+      \textcolor{metoRed}{same word in 21 of 24 languages}
       & \onslide<2->{\textcolor{metaBlue}{1 of 23 languages}}
     \end{tabular}
   \end{center}
   \begin{itemize}
-  \item<1-> \textcolor{metoRed}{Metonymy}: also in Cantonese \cn{雞}, Malay \eng{ayam}, Thai, Arabic, Finnish, \ldots
-  \item<2-> \textcolor{metaBlue}{Metaphor}:  Spanish \eng{gallina} `hen' too, but Dutch \eng{angsthaas} `fear hare', 
-    Croatian \eng{kukavica} `cuckoo', Japanese \ja{弱虫} `weak bug' %, \ja{チキン}
+  \item<1-> \textcolor{metoRed}{Metonymy}: also Mandarin \cn{鸡}, Malay \eng{ayam}, Thai, Arabic, \ldots
+  \item<2-> \textcolor{metaBlue}{Metaphor}:  Spanish \eng{gallina} too, but Mandarin \cn{胆小鬼} `small-gall ghost',
+    Dutch \eng{angsthaas} `fear hare', Croatian \eng{kukavica} `cuckoo'
   \item<3-> \txx{ChainNet} tells us metaphor or metonymy; \\
     \txx{Open Multilingual} Wordnet says which languages share
   \end{itemize}
