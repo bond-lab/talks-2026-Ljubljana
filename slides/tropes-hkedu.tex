@@ -102,11 +102,63 @@
 
 \newfontfamily\yuefont{Noto Sans CJK HK}
 \newcommand{\yue}[1]{{\yuefont #1}}        % Cantonese
+\newcommand{\ara}[2][2cm]{\includegraphics[height=#1]{img/arasaac/#2}}
+\newcommand{\aracredit}{\vfill {\tiny Pictograms: Sergio Palao, ARASAAC
+    (\url{arasaac.org}), Government of Aragón, CC BY-NC-SA}}
 
 \begin{document}
 \maketitle
 
-\input{tropes-opening}
+
+\begin{frame}{One word, three meanings: \eng{chicken}}
+  \begin{center}
+    \begin{tabular}{ccc}
+      \ara[2.1cm]{4952} & \ara[2.1cm]{2403} & \onslide<2->{\ara[2.1cm]{10208}} \\
+      the meat & \textbf{the bird} & \onslide<2->{a coward} \\
+      \cn{鸡} & \cn{鸡} & \onslide<2->{\cn{胆小鬼} {\footnotesize `small-gall ghost'}} \\[1ex]
+      \multicolumn{2}{c}{\textcolor{metoRed}{$\longleftarrow$ metonymy}}
+      & \onslide<2->{\textcolor{metaBlue}{metaphor $\longrightarrow$}} \\
+      \multicolumn{2}{c}{\textcolor{metoRed}{same word in 21 of 24 languages}}
+      & \onslide<2->{\textcolor{metaBlue}{1 of 23 languages}}
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+  \item<1-> \textcolor{metoRed}{Metonymy}: also in Cantonese \cn{雞}, Malay \eng{ayam}, Thai, Arabic, Finnish, \ldots
+  \item<2-> \textcolor{metaBlue}{Metaphor}:  Spanish \eng{gallina} `hen' too, but Dutch \eng{angsthaas} `fear hare', 
+    Croatian \eng{kukavica} `cuckoo', Japanese \ja{弱虫} `weak bug' %, \ja{チキン}
+  \item<3-> \txx{ChainNet} tells us metaphor or metonymy; \\
+    \txx{Open Multilingual} Wordnet says which languages share
+  \end{itemize}
+  \aracredit
+\end{frame}
+
+\begin{frame}{Five words that English and Mandarin share}
+  \footnotesize
+  \begin{center}
+    \begin{tabular}{l@{~}c@{~}l@{~}c@{~}l}
+      & & \textcolor{metoRed}{Metonymy} & &  \textcolor{metaBlue}{Metaphor} \\
+      \midrule
+      \ara[1cm]{2840} & \eng{skin} \cn{皮}
+      & \ara[1cm]{7205} animal skin \hfill 25/31
+      & & \ara[1cm]{35159} fruit skin \hfill 13/26 \\
+      \ara[1cm]{2715} & \eng{heart} \cn{心}
+      & \ara[1cm]{12359} feelings \hfill 20/26
+      & & \ara[1cm]{4613} shape \hfill 18/25 \\
+      \ara[1cm]{4612} & \eng{shell} \cn{壳}
+      & \ara[1cm]{34625} material \hfill 15/20
+      & & \ara[1cm]{2880} nutshell \hfill 11/18 \\
+      \ara[1cm]{27353} & \eng{question} \cn{问题}
+      & \ara[1cm]{6998} questioning \hfill 26/30
+      & & \ara[1cm]{11696} doubt \hfill 8/25 \\
+      \ara[1cm]{8154} & \eng{distance} \cn{距离}
+      & \ara[1cm]{8154} how far \hfill 20/23
+      & & \ara[1cm]{17052} between times \hfill 10/21 \\
+    \end{tabular}
+  \end{center}
+  Languages with the same word for both senses / languages with both senses
+  \aracredit
+\end{frame}
+%\input{tropes-opening}
 
 \begin{frame}{Metonymy Travels Further than Metaphor}
   \begin{itemize}
